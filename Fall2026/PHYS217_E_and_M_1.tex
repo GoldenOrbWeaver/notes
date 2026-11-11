@@ -939,6 +939,282 @@ The energy of a permanent ideal dipole in an electric field is:
     U=-\mathbf{p} \cdot \mathbf{E} 
 \]
 
+When a dielectric material is placed inside a magnetic field, dipole moments are induced in its constituent atoms or molecules, 
+and if the material contains polar molecules, they rotate to align with the electric field, making the material \textbf{polarized}. This is 
+measured by the \textbf{polarization}:
+\[
+    \mathbf{P} \equiv \text{dipole moment per unit volume}
+\]
+
+\subsection{The Field of a Polarized Object}
+To find the electric field from a polarized material, we first find the electric potential by integrating the individual dipoles within the material:
+\begin{align*}
+    V(\mathbf{r})&=\frac{1}{4 \pi \epsilon_0}\int_{\mathscr{V}} \frac{\mathbf{P}(\mathbf{r}^{\prime})\cdot \hat{\boldscriptr}}{\scriptr^2}d \tau^{\prime} \\
+    &=\frac{1}{4 \pi \epsilon_0}\int_{\mathscr{V}} \mathbf{P}\cdot \nabla^{\prime} (\frac{1}{\scriptr}) d \tau^{\prime} \\
+    &=\frac{1}{4 \pi \epsilon_0}[\int _{\mathscr{V}} \nabla ^{\prime} \cdot (\frac{\mathbf{P} }{\scriptr})d \tau^{\prime} -\int_{\mathscr{V}}\frac{1}{\scriptr}(\nabla ^{\prime} \cdot \mathbf{P})d \tau^{\prime} ] \\
+    &=\frac{1}{4 \pi \epsilon_0}\oint_{\mathscr{S}}\frac{\mathbf{P} }{\scriptr}d \mathbf{a}^{\prime}-\frac{1}{4 \pi \epsilon_0} \int_{\mathscr{V}}\frac{\nabla ^{\prime} \cdot \mathbf{P} }{\scriptr}d \tau ^{\prime} 
+\end{align*}
+
+This is just the sum of the potential of a surface charge and volume charge, which we call the \textbf{bound charges}:
+\begin{align*}
+    \sigma_b &\equiv \mathbf{P} \cdot \mathbf{\hat{n}} \\
+    \rho_b &\equiv -\nabla \cdot \mathbf{P} 
+\end{align*}
+
+\subsection{The Electric Displacement}
+The field of a dielectric material placed in an electric field is the sum of the field from the bound charge 
+and the field produced by all other charges, called the \textbf{free charge} \(\rho_f\). Using Gauss's law, we find:
+\begin{align*}
+    \epsilon_0 \nabla \cdot \mathbf{E}=\rho_b+\rho_f&=-\nabla \cdot \mathbf{P} +\rho _f \\
+    \rightarrow \nabla \cdot (\epsilon_0 \mathbf{E} +\mathbf{P} )&=\rho_f
+\end{align*}
+
+We call the expression in the parentheses the \textbf{electric displacement}:
+\[
+    \mathbf{D}\equiv \epsilon_0 \mathbf{E} +\mathbf{P} 
+\]
+
+This yields a new version of Gauss's law:
+\begin{align*}
+    \nabla \cdot \mathbf{D} &=\rho_f \\
+    \oint \mathbf{D} \cdot d \mathbf{a} &= Q_{f_{enc}}
+\end{align*}
+
+And, using a similar method to what we used before, the following boundary conditions:
+\begin{align*}
+    D_{above}^{\perp}-D_{below}^{\perp}&=\sigma_f \\
+    \mathbf{D}_{above}^{\parallel}-\mathbf{D}_{below}^{\parallel}&=\mathbf{P}_{above}^{\parallel}-\mathbf{P}_{below}^{\parallel}
+\end{align*}
+
+\subsection{Linear Dielectrics}
+\begin{definition}
+    A \textbf{linear dielectric} is a material where, up to a certain point, the polarization is proportional 
+    to the total (not just external) electric field:
+    \[
+        \mathbf{P}=\epsilon_0 \chi_e \mathbf{E} 
+    \]
+    where \(\chi_e\) is the \textbf{electric susceptibility} of the material. 
+\end{definition}
+
+We can rewrite the electric displacement:
+\begin{align*}
+    \mathbf{D}&=\epsilon_0 \mathbf{E} +\mathbf{P}\\
+    &=\epsilon_0 \mathbf{E} +\epsilon_0 \chi_e \mathbf{E}  \\
+    &=\epsilon_0(1+\chi_e) \mathbf{E}  \\
+    &=\epsilon \mathbf{E} 
+\end{align*}
+
+where \(\epsilon \) is the \textbf{permittivity} of the material:
+\[
+    \epsilon \equiv \epsilon_0 (1+\chi_e)
+\] 
+
+Dividing by \(\epsilon_0\) gives the \textbf{relative permittivity} or \textbf{dielectric constant}:
+\[
+    \epsilon_r\equiv 1+\chi_e=\frac{\epsilon}{\epsilon_0}
+\]
+
+Crystals are often easier to polarize in certain directions, so we replace the susceptibility with the \textbf{susceptibility tensor} with nine 
+components \(\chi_{e_ij}\), giving us the following equations:
+\begin{align*}
+    P_x&=\epsilon_0(\chi _{e{xx}}E_x+\chi_{e_{xy}}E_y+\chi_{e_{xz}}E_z) \\
+    P_y&=\epsilon_0(\chi _{e{yx}}E_x+\chi_{e_{yy}}E_y+\chi_{e_{yz}}E_z)\\
+    P_z&=\epsilon_0(\chi _{e{zx}}E_x+\chi_{e_{zy}}E_y+\chi_{e_{zz}}E_z)
+\end{align*}
+
+\subsubsection{Boundary Value Problems with Linear Dielectrics} 
+In homogeneous isotropic linear dielectrics, the bound charge density is proportional to the free charge density:
+\[
+    \rho_b=-\nabla \cdot \mathbf{P} =-\nabla \cdot (\epsilon _0 \frac{\chi_e}{\epsilon }\mathbf{D} )=-(\frac{\chi _e}{1+\chi_e})\rho_f
+\]
+
+Thus, if there is no free charge inside the material, there is no bound charge, and Laplace's equation holds, meaning we can use the methods 
+we arrived at previously.
+
+A useful formulation of the boundary conditions is:
+\[
+    \epsilon_{above}E_{above}^{\perp}-\epsilon_{below}E_{below}^{\perp}=\sigma_f
+\]
+
+\subsubsection{Energy in Dielectric Systems} 
+The energy of a dielectric system, thought of as the total work to move in all free charges and thus cause 
+the dielectric to respond, is:
+\[
+    W=\frac{1}{2}\int \mathbf{D} \cdot \mathbf{E} d \tau 
+\]
+
+\subsubsection{Forces on Dielectrics}
+If a capacitor is formed by placing a dielectric between two conducting plates, then there is a \textbf{fringing field} around the edges 
+that produces a force when the dielectric is pulled out of the plates. This field is very difficult to find, but we can instead find the force 
+by finding the derivative of the energy of the system, eventually giving us:
+\[
+    F=-\frac{\epsilon_0 \chi_e w}{2d}V^2
+\]
+
+\newpage
+
+\section{Magnetostatics}
+
+\subsection{The Lorentz Force Law}
+\begin{law}{\textbf{Lorentz Force Law}}
+    $ $
+
+    The magnetic force on a charge \(Q\) moving with velocity \(\mathbf{v} \) in a magnetic field \(\mathbf{B} \) is:   
+    \[
+        \mathbf{F}_{mag}=Q(\mathbf{v} \times \mathbf{B} )
+    \]
+\end{law}
+
+\begin{note}
+    Magnetic forces do no work.
+\end{note}
+
+\begin{definition}{\textbf{Cyclotron Formula}}
+    $ $ 
+    
+    A charge \(Q\) moves at speed \(v\) in a circle of radius \(R\)  in a plane perpendicular to \(\mathbf{B} \) when the magnetic force 
+    is the same as the centripetal force and thus:
+    \[
+        p=QBR
+    \]
+\end{definition}
+
+\begin{definition}{\textbf{Cyclotron Frequency}}
+    $ $
+
+    The frequency of a charged particle traveling in a circle due to a magnetic field is:
+    \[
+        \omega\equiv \frac{QB}{m}
+    \]
+\end{definition}
+
+\begin{definition}
+    The \textbf{current} in a wire is the charge per unit time passing a certain point:
+    \[
+        \mathbf{I} =\lambda \mathbf{v} 
+    \]
+\end{definition}
+
+The magnetic force on a wire is:
+\[
+    \mathbf{F}_{mag}=\int I(d \mathbf{l} \times \mathbf{B} )
+\]
+
+\begin{definition}
+    The \textbf{surface current density} is the current per unit width:
+    \[
+        \mathbf{K} \equiv \frac{d \mathbf{I} }{d l_{\perp}}
+    \]
+
+    If the mobile surface charge density is \(\sigma \) and its velocity is \(\mathbf{v} \), then:
+    \[
+        \mathbf{K} =\sigma \mathbf{v} 
+    \]  
+
+    The magnetic force on a surface current is:
+    \[
+        \mathbf{F}_{mag}=\int(\mathbf{v} \times \mathbf{B} )\sigma da=\int(\mathbf{K} \times \mathbf{B} )da
+    \]
+\end{definition}
+
+\begin{definition}
+    The \textbf{volume current density} is the current per unit area:
+    \[
+        \mathbf{J} \equiv \frac{d \mathbf{I} }{d a_{\perp}}
+    \]
+
+    If the mobile volume charge density is \(\rho \) and the velocity is \(\mathbf{v} \), then:
+    \[
+        \mathbf{J} =\rho \mathbf{v} 
+    \]  
+
+    The magnetic field on a volume current is:
+    \[
+        \mathbf{F}_{mag}=\int (\mathbf{v} \times B)\rho d \tau =\int(\mathbf{J} \times \mathbf{B} )d \tau 
+    \]
+\end{definition}
+
+\begin{definition}{\textbf{Continuity Equation}}
+    $ $ 
+    
+    Because charge is conserved, any net current flow ino or out of a volume must result in a change in the charge 
+    inside the volume, so:
+    \[
+        \nabla \cdot \mathbf{J} =-\frac{\partial \rho }{\partial t}
+    \]
+
+\end{definition}
+
+\subsection{The Biot-Savart Law}
+In \textbf{magnetostatics}, all currents are steady and thus all magnetic fields are constant, so:
+\[
+    \frac{\partial \mathbf{J} }{\partial t}=0
+\]
+
+and:
+\[
+    \nabla \cdot \mathbf{J} =0
+\] 
+
+\begin{law}{\textbf{Biot-Savart Law}}
+    $ $ 
+
+    The magnetic field of a steady line current is:
+    \[
+        \mathbf{B}(\mathbf{r} )=\frac{\mu_0}{4 \pi }\int \frac{\mathbf{I} \times \hat{\boldscriptr}}{\scriptr^2}dl^{\prime}=\frac{\mu_0}{4 \pi }I \int \frac{d \mathbf{I}^{\prime} \times \hat{\boldscriptr}}{\scriptr^2}
+    \]
+
+    where \(\mu_0\) is the \textbf{permeability of free space}. 
+\end{law}
+
+The magnetic field of an infinite wire is:
+\[
+    \mathbf{B} =\frac{\mu_0 I}{2 \pi  s}\hat{\phi}
+\]
+
+\subsection{The Divergence and Curl of B}
+As far as we are aware, magnetic monopoles do not exist, so:
+\[
+    \nabla \cdot \mathbf{B} =0
+\]
+
+\begin{law}{\textbf{Ampere's Law}}
+    $ $
+    
+    Differential form:
+    \[
+        \nabla \times \mathbf{B} =\mu_0 \mathbf{J} 
+    \]
+
+    Integral form:
+    \[
+        \oint \mathbf{B} \cdot d \mathbf{l}=\mu_0 \mathbf{I}_{enc}
+    \]
+\end{law}
+
+\subsection{Magnetic Vector Potential}
+\begin{definition}
+    The \textbf{magnetic vector potential} \(\mathbf{A}\) is defined such that:
+    \[
+        \nabla \times \mathbf{A} =\mathbf{B} 
+    \]
+
+    Since we can add any curlless vector field (gradient) to \(\mathbf{A}\), we customarily let:
+    \[
+        \nabla \cdot \mathbf{A} =0
+    \]
+\end{definition}
+
+We can rewrite Ampere's law as:
+\[
+    \laplacian{\mathbf{A} }=-\mu_0 \mathbf{J} 
+\]
+
+If \(\mathbf{J} \) vanishes at infinity, we thus have:
+\[
+    \mathbf{A}(\mathbf{r} )=\frac{\mu_0}{4 \pi }\int \frac{\mathbf{J}(\mathbf{r}^{\prime} )}{\scriptr}d \tau^{\prime} 
+\]
+
 
 
 \end{document}
